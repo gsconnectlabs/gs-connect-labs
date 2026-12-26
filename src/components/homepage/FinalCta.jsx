@@ -30,9 +30,9 @@ export default function FinalCta({ selectedService, onClearService }) {
       <div className="container-shell">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
           <Reveal>
-            <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-corp-teal-soft">
-              <span aria-hidden="true" className="h-px w-6 bg-corp-teal-soft" />
-              Start a Conversation
+            <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-corp-cyan">
+              <span aria-hidden="true" className="h-px w-6 bg-corp-cyan" />
+              Let&apos;s Build Something Together
             </p>
 
             <h2 className="mt-4 max-w-2xl font-display text-[2rem] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.65rem]">
@@ -46,12 +46,12 @@ export default function FinalCta({ selectedService, onClearService }) {
             </p>
 
             {selectedService && (
-              <div className="mt-6 inline-flex items-center gap-2 rounded-sm border border-corp-teal-soft/40 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-corp-teal-soft">
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-corp-cyan/40 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-corp-cyan">
                 <span>Selected topic: {selectedService}</span>
                 <button
                   type="button"
                   onClick={onClearService}
-                  className="focus-on-dark rounded-sm p-0.5 text-corp-teal-soft hover:text-white"
+                  className="focus-on-dark rounded-full p-0.5 text-corp-cyan hover:text-white"
                   aria-label="Clear selected service topic"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -64,7 +64,7 @@ export default function FinalCta({ selectedService, onClearService }) {
             <div className="flex w-full flex-col gap-3 sm:w-[310px]">
               <a
                 href={mailtoHref}
-                className="btn-corp-primary focus-on-dark w-full"
+                className="btn-corp-orange focus-on-dark w-full py-3.5"
               >
                 Discuss Your Project
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -73,20 +73,20 @@ export default function FinalCta({ selectedService, onClearService }) {
               <div className="flex w-full items-center gap-2">
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="btn-corp-outline-dark focus-on-dark flex-1 whitespace-nowrap"
+                  className="btn-corp-outline-dark focus-on-dark flex-1 whitespace-nowrap py-3.5"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-corp-teal-soft" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-corp-cyan" aria-hidden="true" />
                   <span>{COMPANY.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="focus-on-dark inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-md border border-white/25 text-slate-200 transition-colors hover:border-white/55 hover:bg-white/[0.06] hover:text-white"
+                  className="focus-on-dark inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full border border-white/35 text-slate-200 transition-colors hover:border-white/70 hover:bg-white/[0.08] hover:text-white"
                   aria-label={copied ? 'Email address copied' : 'Copy email address'}
                   title={copied ? 'Copied' : 'Copy email'}
                 >
                   {copied ? (
-                    <Check className="h-4 w-4 text-corp-teal-soft" aria-hidden="true" />
+                    <Check className="h-4 w-4 text-corp-cyan" aria-hidden="true" />
                   ) : (
                     <Copy className="h-4 w-4" aria-hidden="true" />
                   )}
@@ -94,7 +94,7 @@ export default function FinalCta({ selectedService, onClearService }) {
               </div>
 
               {copied && (
-                <p role="status" className="text-center text-xs font-medium text-corp-teal-soft sm:text-left">
+                <p role="status" className="text-center text-xs font-medium text-corp-cyan sm:text-left">
                   Copied {COMPANY.email} to clipboard.
                 </p>
               )}

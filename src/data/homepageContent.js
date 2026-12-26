@@ -12,6 +12,10 @@ import {
   Briefcase,
   Cpu,
   TrendingUp,
+  Rocket,
+  Building2,
+  Network,
+  Globe2,
 } from 'lucide-react'
 
 export const COMPANY = {
@@ -27,15 +31,22 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
   { label: 'Products', href: '#products' },
-  { label: 'About', href: '#about' },
+  { label: 'Industries', href: '#industries' },
+  { label: 'About Us', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
-export const HERO_CAPABILITIES = [
-  { code: '01', label: 'Custom Software Engineering' },
-  { code: '02', label: 'Enterprise Technology' },
-  { code: '03', label: 'Digital Product Innovation' },
-]
+export const HERO_COPY = {
+  eyebrow: 'Software Engineering & Digital Solutions',
+  headline: 'Engineering Digital Experiences That Move Businesses Forward.',
+  supporting:
+    'We help businesses turn ambitious ideas into practical digital solutions through custom software engineering, enterprise technology and intelligent automation.',
+  highlight: 'Engineering Excellence | Business Focus | Digital Innovation',
+  additional:
+    'From mobile applications and modern web platforms to enterprise contact center solutions and intelligent automation, GS Connect Labs builds technology that helps businesses move forward.',
+  primaryCta: 'Discuss Your Project',
+  secondaryCta: 'Explore Our Capabilities',
+}
 
 export const BUSINESS_PILLARS = [
   {
@@ -161,7 +172,7 @@ export const FEATURED_PRODUCTS = [
     description:
       'An Android productivity application for saving and accessing frequently used information with ease.',
     mockupType: 'quickvault',
-    plateClass: 'bg-[#101D32]',
+    plateClass: 'bg-[#111B45]',
   },
   {
     id: 'illam-naalkaati',
@@ -183,7 +194,7 @@ export const FEATURED_PRODUCTS = [
     description:
       'A simple UPI QR generation application designed to make digital payment sharing easier.',
     mockupType: 'upi',
-    plateClass: 'bg-[#EAF1F2]',
+    plateClass: 'bg-[#EAF2F4]',
   },
   {
     id: 'careguru',
@@ -194,7 +205,38 @@ export const FEATURED_PRODUCTS = [
     description:
       'A Windows utility and device-care assistant project focused on helping users monitor their systems.',
     mockupType: 'careguru',
-    plateClass: 'bg-[#ECEFF4]',
+    plateClass: 'bg-[#ECEFF5]',
+  },
+]
+
+export const INDUSTRIES_AUDIENCE = [
+  {
+    code: '01',
+    icon: Rocket,
+    title: 'Startups & Product Founders',
+    description:
+      'Turning early concepts into practical MVPs, mobile apps, and focused micro-SaaS products ready for real users.',
+  },
+  {
+    code: '02',
+    icon: Building2,
+    title: 'Small & Medium Businesses',
+    description:
+      'Replacing repetitive manual work with dependable websites, custom internal tools, and workflow automation.',
+  },
+  {
+    code: '03',
+    icon: Network,
+    title: 'Enterprise Technology Teams',
+    description:
+      'Supporting cloud contact center modernisation, Amazon Connect engineering, IVR flows, and API integrations.',
+  },
+  {
+    code: '04',
+    icon: Globe2,
+    title: 'International Clients',
+    description:
+      'Delivering clear English communication, structured engineering execution, and collaborative remote delivery.',
   },
 ]
 

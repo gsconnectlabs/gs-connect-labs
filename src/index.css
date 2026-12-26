@@ -22,20 +22,20 @@ body {
   }
 }
 
-/* Restrained corporate scrollbar */
+/* Clean corporate scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f0f2f6;
+  background: #edf0f5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #bcc5d1;
+  background: #b8c2d1;
   border-radius: 9999px;
-  border: 2px solid #f0f2f6;
+  border: 2px solid #edf0f5;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8a94a6;
+  background: #7f8ca3;
 }
 
 @layer base {
@@ -54,23 +54,28 @@ body {
     @apply py-20 sm:py-24 lg:py-28;
   }
 
+  /* High-contrast warm orange corporate CTA (deep navy text for WCAG AAA readability) */
+  .btn-corp-orange {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-corp-orange px-6 py-3 text-sm font-bold text-corp-navy-deep transition-all duration-200 hover:bg-corp-orange-hover hover:-translate-y-0.5 active:translate-y-0;
+  }
+
   .btn-corp-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-corp-blue px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-corp-blue-hover;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-corp-blue px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-corp-blue-hover;
   }
 
   .btn-corp-navy {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-corp-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-corp-slate;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-corp-navy px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-corp-slate;
   }
 
   .btn-corp-outline-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/25 bg-transparent px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/55 hover:bg-white/[0.06];
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/70 hover:bg-white/[0.08];
   }
 
   .btn-corp-outline-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-corp-line-strong bg-white px-6 py-3.5 text-sm font-semibold text-corp-ink transition-colors duration-200 hover:border-corp-navy hover:text-corp-navy;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-corp-navy/25 bg-white px-6 py-3 text-sm font-semibold text-corp-navy transition-colors duration-200 hover:border-corp-navy hover:bg-corp-canvas;
   }
 
   .focus-on-dark:focus-visible {
-    @apply outline-none ring-2 ring-corp-teal-soft ring-offset-2 ring-offset-corp-navy;
+    @apply outline-none ring-2 ring-corp-cyan ring-offset-2 ring-offset-corp-navy;
   }
 }

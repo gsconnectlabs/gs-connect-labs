@@ -1,36 +1,26 @@
 # DECISIONS.md — Architectural & Design Decisions
 
-## 2026-12-26 — Homepage V1 Design Refinement
+## 2026-12-26 — Servion-Inspired Corporate Design Refinement (`feature/homepage-v1`)
 
-### 1. Original Interlocking GS Brand Mark & SVG Asset Suite
-- **Decision:** Replace the generic rounded-square text badge with a custom geometric interlocking **GS** monogram combining architectural proportions with a muted-teal horizontal connector bridge (`G` in Midnight Navy/White, connector bar in Muted Teal, `S` in Refined Blue). Deliver light/dark horizontal logos and symbol-only SVGs in `public/brand/`, plus `favicon.svg` and supersampled PNG fallbacks (`16×16`, `32×32`, `48×48`, `180×180`).
-- **Rationale:** Establishes a distinctive, ownable brand mark suitable for websites, favicons, app icons, and documents while remaining legible at 16px.
+### 1. Full-Bleed Deep Royal-Navy Hero with Bespoke Artwork
+- **Decision:** Replace the previous right-side emblem card with an original, high-resolution 16:9 corporate technology illustration (`/brand/hero-engineering-bg.jpg`) generated specifically for GS Connect Labs (translucent sapphire-glass architectural rings + hexagonal circuit core + cyan/electric-blue fiber traces + single warm amber glint, zero text/faces/logos). Blend seamlessly into `#111B45` with directional left/top/bottom vignettes on desktop, and stack headline → copy → CTAs → artwork on mobile/tablet.
+- **Rationale:** Matches the corporate authority and dramatic composition of the design reference while maintaining a 100% original GS Connect Labs identity.
 
-### 2. Mature Corporate Color System & Typography
-- **Decision:** Transition from bright electric-blue/neon-cyan SaaS styling to a restrained corporate system (`#101D32` Deep Midnight Navy, `#253B56` Slate Blue, `#2463B8` Refined Blue, `#2B8C91` Muted Teal, `#F7F8FA` Warm Off-White, `#FFFFFF` Surface, `#202A36` Dark Charcoal, `#667085` Muted Text) paired with `Manrope` (display/headings) and `Inter` (body/UI).
-- **Rationale:** Communicates dependability, maturity, and mid-sized software engineering credibility rather than a template-generated startup landing page.
+### 2. Refined Corporate Palette + Selective Warm Orange CTAs
+- **Decision:** Update `corp.*` tokens in `tailwind.config.js` to Deep Navy `#111B45`, Midnight Blue `#0D1930`, Electric Blue `#2875DB`, Cyan `#24C5D8`, and Warm Orange `#F59A38`. Apply `#F59A38` selectively on prominent pill CTAs (`Let's Talk`, `Discuss Your Project`, `Explore Services`) using **deep navy `#0D1930` button text** for WCAG AAA contrast (never low-contrast white text on orange).
+- **Rationale:** Delivers confident visual hierarchy and unmistakable CTA clarity across both dark and light sections.
 
-### 3. Sticky Navigation Contrast Fix (Root Cause + Corporate Upgrade)
-- **Root Cause Found:** The previous header used `bg-brand-navy/92`, which is not a built-in Tailwind v3 opacity utility (`90` and `95` exist; `92` requires bracket syntax), leaving the scrolled header transparent with white text over white sections.
-- **Decision:** Use a solid `#101D32/95` header over the dark hero, and switch cleanly on scroll (`scrollY > 36`) or mobile-menu open to a solid **white** header (`bg-white border-b border-corp-line shadow-corp-nav`) with dark charcoal text, light-background logo variant, refined blue active underline, and Midnight Navy `Let's Talk` CTA.
-- **Rationale:** Guarantees crisp contrast in both hero and scrolled states and matches established corporate engineering site conventions.
+### 3. Executive Architectural GS Monogram (Refined V3)
+- **Decision:** Refine the geometric interlocking **GS** monogram into balanced, crisp flat-terminal strokes with generous optical whitespace between `G` (White/Navy) and `S` (Electric/Sky Blue) connected by a Cyan (`#24C5D8`) crossbar spur. Deliver horizontal light/dark SVGs, compact mark SVGs, `favicon.svg`, and supersampled PNG fallbacks (`16×16`, `32×32`, `48×48`, `180×180`).
+- **Rationale:** An intermediate rounded draft showed tail crowding at small sizes; the refined flat-terminal monogram reads unmistakably as **GS** at every scale from 16px favicons to large headers.
 
-### 4. Brand-Led Hero Composition (Replacing Fake Dashboard)
-- **Decision:** Remove the multi-tier SaaS architecture dashboard card from the hero and replace it with a restrained, brand-led geometric emblem plate framing the custom GS monogram inside subtle drafting hairlines, corner registration marks, and the tagline.
-- **Rationale:** Avoids presenting a fabricated dashboard interface and puts brand credibility front and center.
-
-### 5. Editorial Corporate Layouts (Breaking Repetitive Cards)
-- **Decision:**
-  - **Introduction:** Hairline-divided 3-column horizontal band on pure white instead of 3 identical rounded cards.
-  - **Services:** Asymmetric sticky-rail overview + numbered hairline-separated editorial rows (`01`–`06`) on warm off-white `#F7F8FA` instead of a 3×2 grid of identical cards.
-  - **Products:** Tinted studio specimen plates with distinct visual treatments for QuickVault (stacked card emblem), Illam Naalkaati (editorial Tamil desk calendar emblem), UPI QR Pay (minimal non-scannable QR card motif), and CareGuru (desktop utility emblem), with clean open-text metadata below.
-  - **Why Us:** Midnight Navy tagline panel with subtle GS watermark + open hairline-divided 2×2 value grid.
-  - **Final CTA:** Full-bleed dark band without a nested rounded card container.
-- **Rationale:** Creates visual variety, clear reading hierarchy, and an art-directed corporate tone.
+### 4. Complete Corporate Navigation & Section Architecture
+- **Decision:** Include `Home | Services | Products | Industries | About Us | Contact` + warm-orange pill `Let's Talk` in the sticky header (dark translucent navy over hero, solid crisp white with dark text on scroll or open mobile menu). Add dedicated `#industries` (audience segments: Startups, SMBs, Enterprise Tech Teams, International Clients) and separate `#why-us` and `#about` sections so every navigation link maps to authentic, non-fabricated content.
+- **Rationale:** Supports business owners, startup founders, and enterprise decision makers with clear, intuitive navigation and zero invented claims.
 
 ## Earlier Decisions Retained
 - Isolated `feature/homepage-v1` git branch via worktree off `master` (`609ab58`).
-- Existing JS/JSX + React 18 + Vite 5 + Tailwind 3 + Framer Motion 11 + Lucide React stack retained without adding runtime dependencies.
-- Existing `src/components/*.jsx` files preserved intact on the branch.
-- Zero unverified testimonials, stats, download links, or social media URLs.
+- Existing JS/JSX + React 18 + Vite 5 + Tailwind 3 + Framer Motion 11 + Lucide React stack retained without extra runtime dependencies.
+- Legacy `src/components/*.jsx` files preserved intact on the branch.
+- Zero unverified testimonials, stats, client logos, download links, or social media URLs.
 - `<MotionConfig reducedMotion="user">`, skip link, keyboard focus rings, and `Escape`-to-close mobile drawer preserved.

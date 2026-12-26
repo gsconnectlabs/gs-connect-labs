@@ -98,7 +98,7 @@ export default function ServicesPreview({ onSelectService }) {
                           >
                             <span
                               aria-hidden="true"
-                              className="h-1 w-1 shrink-0 rounded-full bg-corp-teal"
+                              className="h-1.5 w-1.5 shrink-0 rounded-full bg-corp-cyan"
                             />
                             {item}
                           </li>

@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-corp-navy-deep text-slate-300">
       <div className="container-shell py-14 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1fr_1.1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.85fr_1fr_1.1fr]">
           {/* Brand */}
           <div className="max-w-sm">
             <a
@@ -71,7 +71,7 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${COMPANY.email}`}
-              className="focus-on-dark mt-3 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-corp-teal-soft transition-colors hover:text-white"
+              className="focus-on-dark mt-3 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-corp-cyan transition-colors hover:text-white"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{COMPANY.email}</span>

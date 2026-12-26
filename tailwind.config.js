@@ -4,24 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Refined corporate color system (Homepage V1 Refinement)
+        // Corporate Design System (Servion-inspired polish, original GS Connect Labs palette)
         corp: {
-          navy: '#101D32',
-          'navy-deep': '#0C1728',
+          navy: '#111B45',
+          'navy-deep': '#0D1930',
           slate: '#253B56',
-          blue: '#2463B8',
-          'blue-hover': '#1B4F96',
-          'blue-soft': '#5A96E8',
-          teal: '#2B8C91',
-          'teal-soft': '#48B2B8',
-          canvas: '#F7F8FA',
-          'canvas-alt': '#F0F2F6',
+          blue: '#2875DB',
+          'blue-hover': '#1E5EB3',
+          'blue-soft': '#5EA2F5',
+          cyan: '#24C5D8',
+          teal: '#1B8D9C',
+          'teal-soft': '#24C5D8',
+          orange: '#F59A38',
+          'orange-hover': '#E88820',
+          canvas: '#F4F6FA',
+          'canvas-alt': '#ECF0F6',
           surface: '#FFFFFF',
-          line: '#E2E6EC',
-          'line-strong': '#CBD2DC',
-          ink: '#202A36',
-          muted: '#667085',
-          subtle: '#8A94A6',
+          line: '#E2E6EE',
+          'line-strong': '#CBD3DF',
+          ink: '#182230',
+          muted: '#5D687A',
+          subtle: '#8490A3',
         },
         // Retained legacy tokens for compatibility with archived components
         navy: {
@@ -54,10 +57,10 @@ export default {
           'linear-gradient(135deg, #070e22 0%, #0d1838 45%, #152558 100%)',
       },
       boxShadow: {
-        'corp-xs': '0 1px 2px rgba(16, 29, 50, 0.05)',
-        'corp-sm': '0 2px 10px -2px rgba(16, 29, 50, 0.06)',
-        'corp-md': '0 10px 28px -10px rgba(16, 29, 50, 0.1)',
-        'corp-nav': '0 2px 16px -4px rgba(16, 29, 50, 0.08)',
+        'corp-xs': '0 1px 2px rgba(17, 27, 69, 0.05)',
+        'corp-sm': '0 3px 12px -3px rgba(17, 27, 69, 0.07)',
+        'corp-md': '0 12px 30px -12px rgba(17, 27, 69, 0.14)',
+        'corp-nav': '0 2px 16px -4px rgba(17, 27, 69, 0.09)',
         glow: '0 0 40px -10px rgba(82,116,203,0.5)',
         card: '0 10px 40px -15px rgba(7,14,34,0.6)',
       },
