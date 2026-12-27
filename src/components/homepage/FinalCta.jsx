@@ -5,6 +5,7 @@ import {
   CONTACT_CHANNELS,
   buildMailto,
 } from '../../data/homepageContent'
+import ContactForm from './ContactForm'
 import Reveal from './ui/Reveal'
 
 export default function FinalCta({ selectedService, onClearService }) {
@@ -21,7 +22,7 @@ export default function FinalCta({ selectedService, onClearService }) {
       className="relative bg-corp-navy py-20 text-white sm:py-24 lg:py-28"
     >
       <div className="container-shell">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-16">
           <Reveal>
             <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-corp-cyan">
               <span aria-hidden="true" className="h-px w-6 bg-corp-cyan" />
@@ -35,7 +36,7 @@ export default function FinalCta({ selectedService, onClearService }) {
             <p className="mt-5 max-w-xl text-base leading-[1.7] text-slate-300">
               Whether you&apos;re planning a new application, modernising business
               operations or exploring intelligent automation, reach the right team
-              directly below.
+              directly below or submit an enquiry.
             </p>
 
             {selectedService && (
@@ -51,13 +52,11 @@ export default function FinalCta({ selectedService, onClearService }) {
                 </button>
               </div>
             )}
-          </Reveal>
 
-          <Reveal delay={0.08} className="w-full sm:w-auto lg:justify-self-end">
-            <div className="flex w-full flex-col gap-3 sm:w-[290px]">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={projectMailto}
-                className="btn-corp-orange focus-on-dark w-full py-3.5"
+                className="btn-corp-orange focus-on-dark w-full px-6 py-3.5 sm:w-auto"
                 aria-label={`Discuss your project via email at ${EMAILS.projects}`}
               >
                 Discuss Your Project
@@ -66,13 +65,17 @@ export default function FinalCta({ selectedService, onClearService }) {
 
               <a
                 href={generalMailto}
-                className="btn-corp-outline-dark focus-on-dark w-full py-3.5"
+                className="btn-corp-outline-dark focus-on-dark w-full px-6 py-3.5 sm:w-auto"
                 aria-label={`Send a general enquiry via email at ${EMAILS.contact}`}
               >
                 <Mail className="h-4 w-4 shrink-0 text-corp-cyan" aria-hidden="true" />
                 <span>General Enquiry</span>
               </a>
             </div>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <ContactForm selectedService={selectedService} />
           </Reveal>
         </div>
 

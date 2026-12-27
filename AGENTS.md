@@ -11,9 +11,13 @@ Guidance for engineering agents working in this repository.
 ## Stack & Commands
 - React 18.3, Vite 5.3, Tailwind CSS 3.4, Framer Motion 11.3, Lucide React 0.417 (JavaScript / JSX).
 - `npm run dev` — start local Vite dev server (`http://localhost:5173`).
-- `npm run build` — build production bundle into `dist/`.
+- `npm run build` — build client bundle to `dist/` and run `scripts/prerender.mjs` (React `renderToString` prerendering of `/` into `dist/index.html`, zero extra deps).
 - `npm run preview` — serve the built bundle locally.
 - Note: ESLint and TypeScript are not currently configured in this repository.
+- SEO & Hosting notes:
+  - Canonical origin configured as `https://gsconnectlabs.com` (`index.html`, `public/robots.txt`, `public/sitemap.xml`, JSON-LD).
+  - `vercel.json` emits `X-Robots-Tag: noindex, nofollow` on `*.vercel.app` hosts so preview deployments stay out of search indexes.
+  - Web3Forms form (`src/components/homepage/ContactForm.jsx`) uses `VITE_WEB3FORMS_ACCESS_KEY` (bound to `projects@gsconnectlabs.com`); shows an honest preview notice and error guard if unset.
 
 ## Brand Identity & Assets
 - Company: **GS CONNECT LABS**

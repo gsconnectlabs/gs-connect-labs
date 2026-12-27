@@ -9,7 +9,18 @@
 - [x] Create `AGENTS.md`, `DECISIONS.md`, `ROADMAP.md`, and `CHANGELOG.md`.
 - [ ] User visual review and design sign-off on Homepage V1.
 
-## Phase 2: Full Website Pages (Post-Approval)
+## Phase 2: SEO, Prerendering, Performance & Contact Form (`feature/homepage-v1`)
+- [x] Inspect Vercel project (`gs-connect-labs`) and live `gsconnectlabs.com` DNS state.
+- [x] Add build-time React `renderToString` prerendering (`scripts/prerender.mjs`, `src/entry-server.jsx`, `hydrateRoot`).
+- [x] Add `public/og-image.png`, `public/robots.txt`, `public/sitemap.xml`, canonical URL, full OG/Twitter meta, and factual JSON-LD.
+- [x] Optimise hero artwork with responsive WebP variants (`768w`, `1280w`, `1344w`) + preload.
+- [x] Add `vercel.json` security headers, cache headers, and preview-only `X-Robots-Tag: noindex`.
+- [x] Implement corporate `ContactForm.jsx` wired to `VITE_WEB3FORMS_ACCESS_KEY` (honest missing-key guard).
+- [ ] User generates Web3Forms key bound to `projects@gsconnectlabs.com`, adds to Vercel env vars, and verifies live email delivery.
+- [ ] User attaches `gsconnectlabs.com` in Vercel & adds `A` (`@`) + `CNAME` (`www`) records in Spaceship DNS (preserving Spacemail MX/TXT).
+- [ ] Post-cutover: Submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools.
+
+## Phase 3: Full Website Pages (Post-Approval)
 - [ ] Dedicated Services pages (Mobile, Web, Contact Center Engineering, Micro-SaaS, AI Agents, Voice & Chatbots).
 - [ ] Dedicated Products hub and individual pages for QuickVault, Illam Naalkaati, UPI QR Pay, and CareGuru (with verified screenshots and real store/release links as they launch).
 - [ ] About page outlining studio approach, engineering principles, and engagement process.

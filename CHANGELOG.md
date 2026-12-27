@@ -4,7 +4,18 @@ All notable changes to the GS Connect Labs website rebuild are documented in thi
 
 ## [Unreleased] — `feature/homepage-v1` (2026-12-27)
 
-### Minimal Footer & Public Contact Refinement (Uncommitted)
+### Phase 2 — SEO, Prerendering, Performance & Web3Forms (Pending Review)
+- Added build-time React `renderToString` prerendering (`src/entry-server.jsx`, `scripts/prerender.mjs`) and `hydrateRoot` support in `src/main.jsx`.
+- Updated `Reveal.jsx` and `Hero.jsx` for immediate SSR/LCP visibility (`opacity: 1`) and responsive `<picture>` WebP hero delivery (`768w`/`1280w`/`1344w`, keeping original `.jpg` fallback).
+- Generated `public/og-image.png` (`1200×630`, `179.9 KB`).
+- Updated `index.html` with canonical URL (`https://gsconnectlabs.com/`), refined description, full Open Graph/Twitter tags, desktop WebP preload, and factual `Organization` + `WebSite` JSON-LD (3 public email addresses + 6 services only).
+- Added `public/robots.txt`, `public/sitemap.xml`, and `vercel.json` (security headers, caching, `trailingSlash: false`, preview-only `noindex`).
+- Added corporate `ContactForm.jsx` inside `#contact` using `VITE_WEB3FORMS_ACCESS_KEY` (routed to `projects@gsconnectlabs.com`), synced with service topic selection, with honest missing-key guard.
+- Zero runtime/dev dependencies added to `package.json`; all approved brand assets and `master` untouched.
+
+## [0.2.0-v1] — `feature/homepage-v1` (2026-12-27)
+
+### Minimal Footer & Public Contact Refinement (Committed: `cf0aae7`)
 - Streamlined the public `#contact` directory (`FinalCta.jsx`) and 3-column footer (`Footer.jsx`) to display **only** the three core customer-facing addresses:
   - `General Enquiries` — `contact@gsconnectlabs.com`
   - `Project Enquiries` — `projects@gsconnectlabs.com`

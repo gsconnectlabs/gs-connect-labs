@@ -1,5 +1,24 @@
 # DECISIONS.md — Architectural & Design Decisions
 
+## 2026-12-27 — Phase 2 SEO, Prerendering, Performance & Web3Forms (`feature/homepage-v1`)
+
+### 1. Build-Time React `renderToString` Prerendering (Zero New Dependencies)
+- Added `src/entry-server.jsx` and `scripts/prerender.mjs`, updating `"build"` to `vite build && node scripts/prerender.mjs`.
+- `src/main.jsx` uses `hydrateRoot` when `#root` contains prerendered HTML and falls back to `createRoot` during `vite dev`.
+- Updated `Reveal.jsx` and `Hero.jsx` to keep initial SSR output at `opacity: 1` (preventing invisible below-the-fold HTML for crawlers and eliminating above-the-fold LCP fade delay).
+
+### 2. Canonical Domain, Hosting Safety & DNS Cutover Checklist
+- Configured `https://gsconnectlabs.com` across canonical `<link>`, Open Graph, Twitter Card, `public/robots.txt`, `public/sitemap.xml`, and `Organization` / `WebSite` JSON-LD (using only the 3 public email addresses; zero fabricated ratings/reviews/handles).
+- Added `vercel.json` with `trailingSlash: false`, security headers, long immutable `/assets/*` caching, `/sitemap.xml` XML header, and `X-Robots-Tag: noindex, nofollow` strictly for `*.vercel.app` hosts.
+- **Verified pre-cutover state (read-only audit, 2026-12-27):** `gsconnectlabs.com` is NOT yet attached to Vercel project `gs-connect-labs` (`prj_Rhj53sETE6AWmQBiup1zPNzFCZo2`); Spaceship DNS hosts live Spacemail MX records (`mx1.spacemail.com`, `mx2.spacemail.com`) with no `A` or `www` `CNAME` records yet. Preserve all MX/SPF/DKIM records when adding `A @ -> 216.198.79.1` and `CNAME www -> befadb8b855b8d10.vercel-dns-017.com.`.
+
+### 3. Corporate Web3Forms Contact Form (`ContactForm.jsx`)
+- Added a clean corporate Deep Navy enquiry form inside `#contact`, synced with the Services `"Explore Service"` topic selector and protected by a honeypot (`botcheck`) and honest missing-key guard (never reports false success).
+- Requires `VITE_WEB3FORMS_ACCESS_KEY` generated at `https://web3forms.com` for `projects@gsconnectlabs.com` in local `.env` and Vercel Environment Variables, plus end-to-end delivery testing before public launch.
+
+### 4. Asset & LCP Optimisation
+- Generated `public/og-image.png` (`1200×630`, `179.9 KB`) and responsive hero WebPs (`hero-engineering-bg-768.webp` `16.1 KB`, `1280.webp` `32.9 KB`, `1344.webp` `33.4 KB` — down from `480.9 KB` JPEG) while retaining the original `.jpg` as `<picture>` fallback and adding a desktop preload link.
+
 ## 2026-12-26 — Official Email Integration (`feature/homepage-v1`)
 
 ### Official Spacemail Alias Directory

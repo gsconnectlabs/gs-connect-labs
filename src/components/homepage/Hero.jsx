@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { HERO_COPY } from '../../data/homepageContent'
 
@@ -13,11 +12,22 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden lg:block"
       >
-        <img
-          src="/brand/hero-engineering-bg.jpg"
-          alt=""
-          className="h-full w-full object-cover object-[72%_50%]"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet="/brand/hero-engineering-bg-768.webp 768w, /brand/hero-engineering-bg-1280.webp 1280w, /brand/hero-engineering-bg-1344.webp 1344w"
+            sizes="100vw"
+          />
+          <img
+            src="/brand/hero-engineering-bg.jpg"
+            alt=""
+            width={1344}
+            height={756}
+            fetchpriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[72%_50%]"
+          />
+        </picture>
         {/* Smooth directional royal-navy scrim protecting headline legibility */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0D1930]/95 via-[#111B45]/82 via-[44%] to-transparent" />
         {/* Gentle top/bottom vignette blending into header and white next section */}
@@ -27,61 +37,31 @@ export default function Hero() {
 
       <div className="container-shell relative py-14 sm:py-20 lg:flex lg:min-h-[640px] lg:items-center lg:py-24 xl:min-h-[680px]">
         <div className="max-w-[610px]">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-corp-cyan"
-          >
+          <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-corp-cyan">
             <span aria-hidden="true" className="h-px w-7 bg-corp-cyan" />
             {HERO_COPY.eyebrow}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-display text-[2.1rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[2.75rem] lg:text-[3.25rem]"
-          >
+          <h1 className="mt-5 font-display text-[2.1rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[2.75rem] lg:text-[3.25rem]">
             {HERO_COPY.headline}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 max-w-[54ch] text-[1rem] leading-[1.68] text-slate-200 sm:text-[1.05rem]"
-          >
+          <p className="mt-5 max-w-[54ch] text-[1rem] leading-[1.68] text-slate-200 sm:text-[1.05rem]">
             {HERO_COPY.supporting}
-          </motion.p>
+          </p>
 
           {/* Highlighted corporate capability bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 border-l-2 border-corp-orange pl-3.5"
-          >
+          <div className="mt-5 border-l-2 border-corp-orange pl-3.5">
             <p className="text-[13px] font-semibold tracking-[0.02em] text-corp-orange sm:text-sm">
               {HERO_COPY.highlight}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-[54ch] text-[0.94rem] leading-[1.68] text-slate-300"
-          >
+          <p className="mt-4 max-w-[54ch] text-[0.94rem] leading-[1.68] text-slate-300">
             {HERO_COPY.additional}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#contact"
               className="btn-corp-orange focus-on-dark w-full px-7 py-3.5 sm:w-auto"
@@ -95,22 +75,27 @@ export default function Hero() {
             >
               {HERO_COPY.secondaryCta}
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Mobile/Tablet artwork stacked cleanly below copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 overflow-hidden rounded-xl border border-white/10 bg-[#0D1930] lg:hidden"
-        >
-          <img
-            src="/brand/hero-engineering-bg.jpg"
-            alt="Abstract translucent blue glass engineering rings and interconnected circuit pathways representing software, cloud, and automation"
-            className="aspect-square w-full object-cover object-[100%_50%] sm:aspect-[4/3] sm:object-[92%_50%]"
-          />
-        </motion.div>
+        <div className="mt-10 overflow-hidden rounded-xl border border-white/10 bg-[#0D1930] lg:hidden">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/brand/hero-engineering-bg-768.webp 768w, /brand/hero-engineering-bg-1280.webp 1280w"
+              sizes="(max-width: 640px) 100vw, 768px"
+            />
+            <img
+              src="/brand/hero-engineering-bg.jpg"
+              alt="Abstract translucent blue glass engineering rings and interconnected circuit pathways representing software, cloud, and automation"
+              width={1344}
+              height={756}
+              decoding="async"
+              className="aspect-square w-full object-cover object-[100%_50%] sm:aspect-[4/3] sm:object-[92%_50%]"
+            />
+          </picture>
+        </div>
       </div>
     </section>
   )
