@@ -4,6 +4,15 @@ All notable changes to the GS Connect Labs website rebuild are documented in thi
 
 ## [Unreleased] — `feature/homepage-v1` (2026-12-26)
 
+### Official Email Integration (Pending Review — Uncommitted)
+- Added centralized `EMAILS`, `buildMailto()`, `CONTACT_CHANNELS`, `FOOTER_COMPANY_LINKS`, and `FOOTER_CONTACT_LINKS` to `src/data/homepageContent.js`.
+- Updated `FinalCta.jsx` (`#contact`) so `"Discuss Your Project"` opens `mailto:projects@gsconnectlabs.com` (with dynamic service topic prefill when navigated from Services), `"General Enquiry"` opens `mailto:contact@gsconnectlabs.com`, and added a clean 4-column directory for General, Projects, Business (`sales@`), and Technical Support (`support@`).
+- Reorganized `Footer.jsx` into **Company** (`About Us`, `Contact`, `General Information` → `info@`, `Careers` → `careers@`), **Services**, and **Contact** (`contact@`, `projects@`, `sales@`, `support@`, `billing@`).
+- Updated `ServicesPreview.jsx` helper note to reference `projects@gsconnectlabs.com` and `FeaturedProducts.jsx` inline support note to link `support@gsconnectlabs.com`.
+- Kept `guru@gsconnectlabs.com` out of public homepage sections as the administrative primary Spacemail mailbox.
+- Documented the official email directory and Web3Forms (`VITE_WEB3FORMS_ACCESS_KEY`) configuration findings in `AGENTS.md` and `DECISIONS.md`.
+- Preserved legacy `src/components/Contact.jsx`, all approved branding assets, and the approved homepage design/layout verbatim.
+
 ### Corporate Refinement Pass (Servion-Inspired Direction)
 - **Hero Artwork & Composition:** Generated an original 16:9 corporate 3D glass/circuit illustration (`public/brand/hero-engineering-bg.jpg`) and rebuilt `Hero.jsx` as a full-bleed Deep Navy (`#111B45`) corporate hero with directional contrast scrims, exact requested copy hierarchy (`Engineering Excellence | Business Focus | Digital Innovation`), warm orange pill primary CTA (`Discuss Your Project`), and white outline secondary CTA (`Explore Our Capabilities`).
 - **Corporate Palette & CTAs:** Updated `tailwind.config.js` and `src/index.css` to `#111B45`, `#0D1930`, `#2875DB`, `#24C5D8`, and `#F59A38` (with dark navy button text on orange for high contrast).

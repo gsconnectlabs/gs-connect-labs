@@ -96,12 +96,19 @@ export default function FeaturedProducts() {
             />
             <p>
               Dedicated product pages and verified screenshots are planned for the full
-              website launch. For enquiries or early-stage collaboration,{' '}
+              website launch. For general enquiries,{' '}
               <a
                 href="#contact"
                 className="font-semibold text-corp-blue underline decoration-corp-blue/40 underline-offset-2 hover:text-corp-navy"
               >
                 contact our team
+              </a>
+              . For technical support on existing products, email{' '}
+              <a
+                href="mailto:support@gsconnectlabs.com?subject=Technical%20Support%20Request%20-%20GS%20Connect%20Labs"
+                className="font-semibold text-corp-blue underline decoration-corp-blue/40 underline-offset-2 hover:text-corp-navy"
+              >
+                support@gsconnectlabs.com
               </a>
               .
             </p>

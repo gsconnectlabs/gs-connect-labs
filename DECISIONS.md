@@ -1,5 +1,26 @@
 # DECISIONS.md — Architectural & Design Decisions
 
+## 2026-12-26 — Official Email Integration (`feature/homepage-v1`)
+
+### Official Spacemail Alias Directory
+All seven public aliases route to the single primary Spacemail mailbox (`guru@gsconnectlabs.com`). No separate mailbox login functionality or billing/recruitment portals are implemented.
+
+| Address | Purpose | Website Placement | Default Subject |
+| --- | --- | --- | --- |
+| `guru@gsconnectlabs.com` | Primary administrative mailbox | Internal/docs only (not displayed publicly on homepage) | — |
+| `contact@gsconnectlabs.com` | General business enquiries | `#contact` CTA (`General Enquiry`), Contact directory, Footer `Contact` | `General Enquiry - GS Connect Labs` |
+| `projects@gsconnectlabs.com` | Custom software & new project discussions | `#contact` primary CTA (`Discuss Your Project`, dynamic service topic prefill), Services rail hint, Contact directory, Footer `Contact` | `New Project Enquiry - GS Connect Labs` |
+| `sales@gsconnectlabs.com` | Business development & partnerships | Contact directory, Footer `Contact` | `Business Enquiry - GS Connect Labs` |
+| `support@gsconnectlabs.com` | Existing customer & product technical support | Contact directory, Products prototype support note, Footer `Contact` | `Technical Support Request - GS Connect Labs` |
+| `info@gsconnectlabs.com` | General company information | Footer `Company` | `General Information Request - GS Connect Labs` |
+| `careers@gsconnectlabs.com` | Job applications & recruitment | Footer `Company` | `Careers Enquiry - GS Connect Labs` |
+| `billing@gsconnectlabs.com` | Invoices & billing enquiries | Footer `Contact` | `Billing Enquiry - GS Connect Labs` |
+
+### Existing Web3Forms Contact Form Inspection
+- Legacy `src/components/Contact.jsx` (retained on branch, not mounted by Homepage V1 `App.jsx`) remains untouched and preserves client-side validation, honeypot (`botcheck`), Web3Forms submission via `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY`, and honest error messaging when unconfigured (no false success).
+- Neither `gs-connect-labs-v1/.env` nor `C:\MyAppProjects\gs-connect-labs\.env` exists locally; `.env.example` documents `VITE_WEB3FORMS_ACCESS_KEY`.
+- **Remaining verification / Phase 2 action:** Configure `VITE_WEB3FORMS_ACCESS_KEY` in local `.env` and Vercel Project Settings before wiring the form onto the dedicated Contact page, and update its hardcoded `CONTACT_EMAIL` fallback from `guru@gsconnectlabs.com` to `contact@gsconnectlabs.com`.
+
 ## 2026-12-26 — Servion-Inspired Corporate Design Refinement (`feature/homepage-v1`)
 
 ### 1. Full-Bleed Deep Royal-Navy Hero with Bespoke Artwork

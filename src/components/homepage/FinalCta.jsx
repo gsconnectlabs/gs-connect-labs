@@ -1,26 +1,19 @@
-import { useState } from 'react'
-import { ArrowRight, Mail, Copy, Check, X } from 'lucide-react'
-import { COMPANY } from '../../data/homepageContent'
+import { ArrowRight, Mail, X } from 'lucide-react'
+import {
+  COMPANY,
+  EMAILS,
+  CONTACT_CHANNELS,
+  buildMailto,
+} from '../../data/homepageContent'
 import Reveal from './ui/Reveal'
 
 export default function FinalCta({ selectedService, onClearService }) {
-  const [copied, setCopied] = useState(false)
+  const projectSubject = selectedService
+    ? `New Project Enquiry: ${selectedService} - ${COMPANY.shortName}`
+    : `New Project Enquiry - ${COMPANY.shortName}`
 
-  const mailSubject = selectedService
-    ? `Project Inquiry: ${selectedService} - ${COMPANY.shortName}`
-    : `Project Inquiry - ${COMPANY.shortName}`
-
-  const mailtoHref = `mailto:${COMPANY.email}?subject=${encodeURIComponent(mailSubject)}`
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(COMPANY.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts; mailto link remains functional.
-    }
-  }
+  const projectMailto = buildMailto(EMAILS.projects, projectSubject)
+  const generalMailto = buildMailto(EMAILS.contact, `General Enquiry - ${COMPANY.shortName}`)
 
   return (
     <section
@@ -41,8 +34,8 @@ export default function FinalCta({ selectedService, onClearService }) {
 
             <p className="mt-5 max-w-xl text-base leading-[1.7] text-slate-300">
               Whether you&apos;re planning a new application, modernising business
-              operations or exploring intelligent automation, let&apos;s discuss how we
-              can help.
+              operations or exploring intelligent automation, reach the right team
+              directly below.
             </p>
 
             {selectedService && (
@@ -61,46 +54,56 @@ export default function FinalCta({ selectedService, onClearService }) {
           </Reveal>
 
           <Reveal delay={0.08} className="w-full sm:w-auto lg:justify-self-end">
-            <div className="flex w-full flex-col gap-3 sm:w-[310px]">
+            <div className="flex w-full flex-col gap-3 sm:w-[290px]">
               <a
-                href={mailtoHref}
+                href={projectMailto}
                 className="btn-corp-orange focus-on-dark w-full py-3.5"
+                aria-label={`Discuss your project via email at ${EMAILS.projects}`}
               >
                 Discuss Your Project
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-              <div className="flex w-full items-center gap-2">
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="btn-corp-outline-dark focus-on-dark flex-1 whitespace-nowrap py-3.5"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-corp-cyan" aria-hidden="true" />
-                  <span>{COMPANY.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="focus-on-dark inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full border border-white/35 text-slate-200 transition-colors hover:border-white/70 hover:bg-white/[0.08] hover:text-white"
-                  aria-label={copied ? 'Email address copied' : 'Copy email address'}
-                  title={copied ? 'Copied' : 'Copy email'}
-                >
-                  {copied ? (
-                    <Check className="h-4 w-4 text-corp-cyan" aria-hidden="true" />
-                  ) : (
-                    <Copy className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-
-              {copied && (
-                <p role="status" className="text-center text-xs font-medium text-corp-cyan sm:text-left">
-                  Copied {COMPANY.email} to clipboard.
-                </p>
-              )}
+              <a
+                href={generalMailto}
+                className="btn-corp-outline-dark focus-on-dark w-full py-3.5"
+                aria-label={`Send a general enquiry via email at ${EMAILS.contact}`}
+              >
+                <Mail className="h-4 w-4 shrink-0 text-corp-cyan" aria-hidden="true" />
+                <span>General Enquiry</span>
+              </a>
             </div>
           </Reveal>
         </div>
+
+        {/* Clean 4-channel corporate email directory (no heavy boxed cards) */}
+        <Reveal delay={0.12}>
+          <div
+            className="mt-14 grid gap-x-8 gap-y-7 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4"
+            aria-label="Official contact email directory"
+          >
+            {CONTACT_CHANNELS.map((channel) => (
+              <div key={channel.id} className="flex flex-col">
+                <div className="flex items-center gap-2 text-corp-cyan">
+                  <channel.icon className="h-4 w-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
+                    {channel.label}
+                  </p>
+                </div>
+                <a
+                  href={buildMailto(channel.email, channel.subject)}
+                  className="focus-on-dark mt-2.5 inline-block w-fit rounded-sm font-display text-[0.95rem] font-semibold text-white underline-offset-4 transition-colors hover:text-corp-cyan hover:underline break-all"
+                  aria-label={`${channel.label}: email ${channel.email}`}
+                >
+                  {channel.email}
+                </a>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  {channel.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )

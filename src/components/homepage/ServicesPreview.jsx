@@ -42,8 +42,9 @@ export default function ServicesPreview({ onSelectService }) {
 
             <Reveal delay={0.14}>
               <p className="mt-8 hidden border-t border-corp-line pt-6 text-xs leading-relaxed text-corp-muted lg:block">
-                Select any capability on the right to jump straight to our contact
-                section with that topic pre-filled for your enquiry.
+                Select any capability on the right to jump to our contact section with
+                that topic pre-filled for{' '}
+                <span className="font-medium text-corp-navy">projects@gsconnectlabs.com</span>.
               </p>
             </Reveal>
           </div>

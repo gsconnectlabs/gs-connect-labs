@@ -19,7 +19,15 @@ Guidance for engineering agents working in this repository.
 - Company: **GS CONNECT LABS**
 - Tagline: `"Your Ideas. Our Engineering. Built for What's Next."`
 - Positioning: Software Engineering & Digital Solutions.
-- Contact: `guru@gsconnectlabs.com` (via `mailto:`).
+- Contact: official public aliases under the primary Spacemail mailbox (`guru@gsconnectlabs.com` is administrative only and not promoted on the public site):
+  - `contact@gsconnectlabs.com` — General enquiries (`#contact`, footer, General Enquiry CTA)
+  - `projects@gsconnectlabs.com` — New project enquiries (`Discuss Your Project` CTA, service topic prefill, `#contact`, footer)
+  - `sales@gsconnectlabs.com` — Business development & partnerships (`#contact`, footer)
+  - `support@gsconnectlabs.com` — Technical support (`#contact`, footer, product support note)
+  - `info@gsconnectlabs.com` — General company information (footer `Company`)
+  - `careers@gsconnectlabs.com` — Recruitment enquiries (footer `Company`)
+  - `billing@gsconnectlabs.com` — Invoices & billing enquiries (footer `Contact`)
+- Contact form note: legacy `src/components/Contact.jsx` preserves the Web3Forms integration using `VITE_WEB3FORMS_ACCESS_KEY` (honest missing-key error handling, no false success). It is not mounted on Homepage V1; configure `VITE_WEB3FORMS_ACCESS_KEY` in `.env` and Vercel Environment Variables before enabling the dedicated Contact page, and update its fallback email from `guru@gsconnectlabs.com` to `contact@gsconnectlabs.com` during Phase 2 cutover.
 - SVG Brand Assets (`public/brand/`):
   - `gs-logo-primary-light.svg` — horizontal logo for light backgrounds
   - `gs-logo-primary-dark.svg` — horizontal logo for dark backgrounds

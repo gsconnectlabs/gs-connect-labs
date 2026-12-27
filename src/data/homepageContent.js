@@ -16,16 +16,74 @@ import {
   Building2,
   Network,
   Globe2,
+  Mail,
+  FolderKanban,
+  Handshake,
+  LifeBuoy,
 } from 'lucide-react'
+
+export const EMAILS = {
+  // Primary Spacemail mailbox (administrative only — not promoted publicly)
+  primary: 'guru@gsconnectlabs.com',
+  // Official public aliases under the primary Spacemail mailbox
+  contact: 'contact@gsconnectlabs.com',
+  projects: 'projects@gsconnectlabs.com',
+  sales: 'sales@gsconnectlabs.com',
+  support: 'support@gsconnectlabs.com',
+  info: 'info@gsconnectlabs.com',
+  careers: 'careers@gsconnectlabs.com',
+  billing: 'billing@gsconnectlabs.com',
+}
+
+export function buildMailto(address, subject) {
+  if (!subject) return `mailto:${address}`
+  return `mailto:${address}?subject=${encodeURIComponent(subject)}`
+}
 
 export const COMPANY = {
   name: 'GS CONNECT LABS',
   shortName: 'GS Connect Labs',
   tagline: "Your Ideas. Our Engineering. Built for What's Next.",
   positioning: 'Software Engineering & Digital Solutions',
-  email: 'guru@gsconnectlabs.com',
+  email: EMAILS.contact,
+  adminEmail: EMAILS.primary,
   copyright: '© 2026 GS Connect Labs. All rights reserved.',
 }
+
+export const CONTACT_CHANNELS = [
+  {
+    id: 'general',
+    label: 'General Enquiries',
+    email: EMAILS.contact,
+    subject: 'General Enquiry - GS Connect Labs',
+    icon: Mail,
+    description: 'General business questions and website contact.',
+  },
+  {
+    id: 'projects',
+    label: 'Project Enquiries',
+    email: EMAILS.projects,
+    subject: 'New Project Enquiry - GS Connect Labs',
+    icon: FolderKanban,
+    description: 'Custom software development and new project discussions.',
+  },
+  {
+    id: 'sales',
+    label: 'Business Enquiries',
+    email: EMAILS.sales,
+    subject: 'Business Enquiry - GS Connect Labs',
+    icon: Handshake,
+    description: 'Partnerships, commercial discussions, and service proposals.',
+  },
+  {
+    id: 'support',
+    label: 'Technical Support',
+    email: EMAILS.support,
+    subject: 'Technical Support Request - GS Connect Labs',
+    icon: LifeBuoy,
+    description: 'Assistance for existing customers and supported products.',
+  },
+]
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -271,8 +329,53 @@ export const VALUE_PROPOSITIONS = [
   },
 ]
 
+export const FOOTER_COMPANY_LINKS = [
+  { label: 'About Us', href: '#about', type: 'anchor' },
+  { label: 'Contact', href: '#contact', type: 'anchor' },
+  {
+    label: 'General Information',
+    email: EMAILS.info,
+    href: buildMailto(EMAILS.info, 'General Information Request - GS Connect Labs'),
+    type: 'mailto',
+  },
+  {
+    label: 'Careers',
+    email: EMAILS.careers,
+    href: buildMailto(EMAILS.careers, 'Careers Enquiry - GS Connect Labs'),
+    type: 'mailto',
+  },
+]
+
 export const FOOTER_SERVICES = [
   { label: 'Software Development', href: '#services' },
   { label: 'Enterprise Technology', href: '#services' },
   { label: 'AI & Automation', href: '#services' },
+]
+
+export const FOOTER_CONTACT_LINKS = [
+  {
+    label: 'General',
+    email: EMAILS.contact,
+    href: buildMailto(EMAILS.contact, 'General Enquiry - GS Connect Labs'),
+  },
+  {
+    label: 'Projects',
+    email: EMAILS.projects,
+    href: buildMailto(EMAILS.projects, 'New Project Enquiry - GS Connect Labs'),
+  },
+  {
+    label: 'Sales',
+    email: EMAILS.sales,
+    href: buildMailto(EMAILS.sales, 'Business Enquiry - GS Connect Labs'),
+  },
+  {
+    label: 'Support',
+    email: EMAILS.support,
+    href: buildMailto(EMAILS.support, 'Technical Support Request - GS Connect Labs'),
+  },
+  {
+    label: 'Billing',
+    email: EMAILS.billing,
+    href: buildMailto(EMAILS.billing, 'Billing Enquiry - GS Connect Labs'),
+  },
 ]
