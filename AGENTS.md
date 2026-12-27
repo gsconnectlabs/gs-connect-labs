@@ -19,14 +19,16 @@ Guidance for engineering agents working in this repository.
 - Company: **GS CONNECT LABS**
 - Tagline: `"Your Ideas. Our Engineering. Built for What's Next."`
 - Positioning: Software Engineering & Digital Solutions.
-- Contact: official public aliases under the primary Spacemail mailbox (`guru@gsconnectlabs.com` is administrative only and not promoted on the public site):
-  - `contact@gsconnectlabs.com` — General enquiries (`#contact`, footer, General Enquiry CTA)
-  - `projects@gsconnectlabs.com` — New project enquiries (`Discuss Your Project` CTA, service topic prefill, `#contact`, footer)
-  - `sales@gsconnectlabs.com` — Business development & partnerships (`#contact`, footer)
-  - `support@gsconnectlabs.com` — Technical support (`#contact`, footer, product support note)
-  - `info@gsconnectlabs.com` — General company information (footer `Company`)
-  - `careers@gsconnectlabs.com` — Recruitment enquiries (footer `Company`)
-  - `billing@gsconnectlabs.com` — Invoices & billing enquiries (footer `Contact`)
+- Contact: official Spacemail alias directory (`guru@gsconnectlabs.com` is the primary administrative mailbox; all 7 aliases remain active under it):
+  - **Displayed publicly on Homepage V1 (`#contact` and 3-column footer):**
+    - `contact@gsconnectlabs.com` — General Enquiries
+    - `projects@gsconnectlabs.com` — Project Enquiries (also prefilled by service `Explore Service` links)
+    - `support@gsconnectlabs.com` — Customer Support (also linked in the Products support note)
+  - **Active internal / non-homepage aliases (retained in `EMAILS`, not displayed on the public homepage):**
+    - `sales@gsconnectlabs.com` — Business development & partnerships
+    - `info@gsconnectlabs.com` — General company information
+    - `careers@gsconnectlabs.com` — Recruitment enquiries
+    - `billing@gsconnectlabs.com` — Invoices & billing enquiries
 - Contact form note: legacy `src/components/Contact.jsx` preserves the Web3Forms integration using `VITE_WEB3FORMS_ACCESS_KEY` (honest missing-key error handling, no false success). It is not mounted on Homepage V1; configure `VITE_WEB3FORMS_ACCESS_KEY` in `.env` and Vercel Environment Variables before enabling the dedicated Contact page, and update its fallback email from `guru@gsconnectlabs.com` to `contact@gsconnectlabs.com` during Phase 2 cutover.
 - SVG Brand Assets (`public/brand/`):
   - `gs-logo-primary-light.svg` — horizontal logo for light backgrounds

@@ -76,10 +76,10 @@ export default function FinalCta({ selectedService, onClearService }) {
           </Reveal>
         </div>
 
-        {/* Clean 4-channel corporate email directory (no heavy boxed cards) */}
+        {/* Clean 3-channel corporate email directory (no heavy boxed cards) */}
         <Reveal delay={0.12}>
           <div
-            className="mt-14 grid gap-x-8 gap-y-7 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-14 grid gap-x-10 gap-y-7 border-t border-white/15 pt-10 lg:grid-cols-3"
             aria-label="Official contact email directory"
           >
             {CONTACT_CHANNELS.map((channel) => (

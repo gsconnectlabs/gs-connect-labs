@@ -16,6 +16,10 @@ All seven public aliases route to the single primary Spacemail mailbox (`guru@gs
 | `careers@gsconnectlabs.com` | Job applications & recruitment | Footer `Company` | `Careers Enquiry - GS Connect Labs` |
 | `billing@gsconnectlabs.com` | Invoices & billing enquiries | Footer `Contact` | `Billing Enquiry - GS Connect Labs` |
 
+### Minimal Public Footer & Contact Display (2026-12-27 Update)
+- Public homepage displays **only** `contact@gsconnectlabs.com` (General Enquiries), `projects@gsconnectlabs.com` (Project Enquiries), and `support@gsconnectlabs.com` (Customer Support) in both `#contact` and the streamlined 3-column footer.
+- `sales@`, `info@`, `careers@`, and `billing@` remain active Spacemail aliases documented above and retained in `EMAILS` (`src/data/homepageContent.js`), but are intentionally omitted from the public homepage footer and contact directory to keep it clean and minimal.
+
 ### Existing Web3Forms Contact Form Inspection
 - Legacy `src/components/Contact.jsx` (retained on branch, not mounted by Homepage V1 `App.jsx`) remains untouched and preserves client-side validation, honeypot (`botcheck`), Web3Forms submission via `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY`, and honest error messaging when unconfigured (no false success).
 - Neither `gs-connect-labs-v1/.env` nor `C:\MyAppProjects\gs-connect-labs\.env` exists locally; `.env.example` documents `VITE_WEB3FORMS_ACCESS_KEY`.

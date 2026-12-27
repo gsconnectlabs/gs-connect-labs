@@ -18,7 +18,6 @@ import {
   Globe2,
   Mail,
   FolderKanban,
-  Handshake,
   LifeBuoy,
 } from 'lucide-react'
 
@@ -68,16 +67,8 @@ export const CONTACT_CHANNELS = [
     description: 'Custom software development and new project discussions.',
   },
   {
-    id: 'sales',
-    label: 'Business Enquiries',
-    email: EMAILS.sales,
-    subject: 'Business Enquiry - GS Connect Labs',
-    icon: Handshake,
-    description: 'Partnerships, commercial discussions, and service proposals.',
-  },
-  {
     id: 'support',
-    label: 'Technical Support',
+    label: 'Customer Support',
     email: EMAILS.support,
     subject: 'Technical Support Request - GS Connect Labs',
     icon: LifeBuoy,
@@ -330,20 +321,10 @@ export const VALUE_PROPOSITIONS = [
 ]
 
 export const FOOTER_COMPANY_LINKS = [
-  { label: 'About Us', href: '#about', type: 'anchor' },
-  { label: 'Contact', href: '#contact', type: 'anchor' },
-  {
-    label: 'General Information',
-    email: EMAILS.info,
-    href: buildMailto(EMAILS.info, 'General Information Request - GS Connect Labs'),
-    type: 'mailto',
-  },
-  {
-    label: 'Careers',
-    email: EMAILS.careers,
-    href: buildMailto(EMAILS.careers, 'Careers Enquiry - GS Connect Labs'),
-    type: 'mailto',
-  },
+  { label: 'About Us', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Products', href: '#products' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export const FOOTER_SERVICES = [
@@ -354,28 +335,18 @@ export const FOOTER_SERVICES = [
 
 export const FOOTER_CONTACT_LINKS = [
   {
-    label: 'General',
+    label: 'General Enquiries',
     email: EMAILS.contact,
     href: buildMailto(EMAILS.contact, 'General Enquiry - GS Connect Labs'),
   },
   {
-    label: 'Projects',
+    label: 'Project Enquiries',
     email: EMAILS.projects,
     href: buildMailto(EMAILS.projects, 'New Project Enquiry - GS Connect Labs'),
   },
   {
-    label: 'Sales',
-    email: EMAILS.sales,
-    href: buildMailto(EMAILS.sales, 'Business Enquiry - GS Connect Labs'),
-  },
-  {
-    label: 'Support',
+    label: 'Customer Support',
     email: EMAILS.support,
     href: buildMailto(EMAILS.support, 'Technical Support Request - GS Connect Labs'),
-  },
-  {
-    label: 'Billing',
-    email: EMAILS.billing,
-    href: buildMailto(EMAILS.billing, 'Billing Enquiry - GS Connect Labs'),
   },
 ]

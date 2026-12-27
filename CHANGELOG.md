@@ -2,9 +2,19 @@
 
 All notable changes to the GS Connect Labs website rebuild are documented in this file.
 
-## [Unreleased] — `feature/homepage-v1` (2026-12-26)
+## [Unreleased] — `feature/homepage-v1` (2026-12-27)
 
-### Official Email Integration (Pending Review — Uncommitted)
+### Minimal Footer & Public Contact Refinement (Uncommitted)
+- Streamlined the public `#contact` directory (`FinalCta.jsx`) and 3-column footer (`Footer.jsx`) to display **only** the three core customer-facing addresses:
+  - `General Enquiries` — `contact@gsconnectlabs.com`
+  - `Project Enquiries` — `projects@gsconnectlabs.com`
+  - `Customer Support` — `support@gsconnectlabs.com`
+- Removed `sales@`, `info@`, `careers@`, and `billing@` from the public homepage footer and contact directory while preserving all 7 aliases in `EMAILS` (`src/data/homepageContent.js`) and internal documentation (`AGENTS.md`, `DECISIONS.md`).
+- Simplified the footer to 3 balanced columns: **Brand** (logo, tagline, description), **Company** (`About Us`, `Services`, `Products`, `Contact`), and **Contact** (the 3 core `mailto:` links).
+
+## [0.1.0-v1] — `feature/homepage-v1` (2026-12-26)
+
+### Official Email Integration (Committed: `9aefa12`)
 - Added centralized `EMAILS`, `buildMailto()`, `CONTACT_CHANNELS`, `FOOTER_COMPANY_LINKS`, and `FOOTER_CONTACT_LINKS` to `src/data/homepageContent.js`.
 - Updated `FinalCta.jsx` (`#contact`) so `"Discuss Your Project"` opens `mailto:projects@gsconnectlabs.com` (with dynamic service topic prefill when navigated from Services), `"General Enquiry"` opens `mailto:contact@gsconnectlabs.com`, and added a clean 4-column directory for General, Projects, Business (`sales@`), and Technical Support (`support@`).
 - Reorganized `Footer.jsx` into **Company** (`About Us`, `Contact`, `General Information` → `info@`, `Careers` → `careers@`), **Services**, and **Contact** (`contact@`, `projects@`, `sales@`, `support@`, `billing@`).
