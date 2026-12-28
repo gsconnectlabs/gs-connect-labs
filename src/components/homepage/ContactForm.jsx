@@ -48,6 +48,27 @@ export default function ContactForm({ selectedService }) {
     e.preventDefault()
     if (isSubmitting) return
 
+    const botcheckChecked = Boolean(e.currentTarget.elements?.botcheck?.checked)
+    if (botcheckChecked) {
+      setStatus('error')
+      setStatusMessage(
+        `Submission could not be processed. Please email us directly at ${EMAILS.projects}.`
+      )
+      return
+    }
+
+    const trimmedName = form.name.trim()
+    const trimmedEmail = form.email.trim()
+    const trimmedCompany = form.company.trim()
+    const trimmedMessage = form.message.trim()
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setStatus('error')
+      setStatusMessage(
+        'Please enter your name, a valid work email address, and project details.'
+      )
+      return
+    }
+
     // Honest guard: never report success when no Web3Forms access key is configured.
     if (!ACCESS_KEY) {
       setStatus('error')
@@ -69,12 +90,12 @@ export default function ContactForm({ selectedService }) {
           access_key: ACCESS_KEY,
           subject: `New Website Enquiry: ${form.topic} - GS Connect Labs`,
           from_name: 'GS Connect Labs Website',
-          name: form.name.trim(),
-          email: form.email.trim(),
-          company: form.company.trim(),
+          name: trimmedName,
+          email: trimmedEmail,
+          company: trimmedCompany,
           topic: form.topic,
-          message: form.message.trim(),
-          botcheck: '',
+          message: trimmedMessage,
+          botcheck: botcheckChecked,
         }),
       })
 
