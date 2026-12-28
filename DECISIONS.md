@@ -1,5 +1,13 @@
 # DECISIONS.md — Architectural & Design Decisions
 
+## 2026-12-28 — Phase 3: Vercel Preview & Live Web3Forms Verification (`feature/homepage-v1`)
+
+- Deployed `feature/homepage-v1` to Vercel **Preview** (`target: null`, `X-Robots-Tag: noindex, nofollow` confirmed live on `/`, `/robots.txt`, `/sitemap.xml`, favicons, OG image, and WebP hero variants).
+- Hardened `src/components/homepage/ContactForm.jsx` (`0755008`): enforced real `botcheck` honeypot blocking (stopping spam client-side before API submission and passing `botcheck` state) plus trimmed whitespace-only validation for `name`, `email`, and `message`.
+- Configured `VITE_WEB3FORMS_ACCESS_KEY` exclusively under Vercel **Preview** (`encrypted`, outside Git); never stored in local repo or committed to Git.
+- **Live end-to-end delivery confirmed (2026-12-28):** A real test enquiry submitted from the live Vercel Preview (`0755008`) was received successfully in the **Spacemail** inbox at `projects@gsconnectlabs.com`.
+- **Production cutover pending:** `VITE_WEB3FORMS_ACCESS_KEY` is not yet set for `Production`; `gsconnectlabs.com` is not yet attached to Vercel or configured in Spaceship DNS; `master` remains untouched at `609ab58`.
+
 ## 2026-12-27 — Phase 2 SEO, Prerendering, Performance & Web3Forms (`feature/homepage-v1`)
 
 ### 1. Build-Time React `renderToString` Prerendering (Zero New Dependencies)

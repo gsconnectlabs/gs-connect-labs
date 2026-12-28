@@ -16,9 +16,11 @@
 - [x] Optimise hero artwork with responsive WebP variants (`768w`, `1280w`, `1344w`) + preload.
 - [x] Add `vercel.json` security headers, cache headers, and preview-only `X-Robots-Tag: noindex`.
 - [x] Implement corporate `ContactForm.jsx` wired to `VITE_WEB3FORMS_ACCESS_KEY` (honest missing-key guard).
-- [ ] User generates Web3Forms key bound to `projects@gsconnectlabs.com`, adds to Vercel env vars, and verifies live email delivery.
-- [ ] User attaches `gsconnectlabs.com` in Vercel & adds `A` (`@`) + `CNAME` (`www`) records in Spaceship DNS (preserving Spacemail MX/TXT).
-- [ ] Post-cutover: Submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools.
+- [x] User generates Web3Forms key bound to `projects@gsconnectlabs.com`, adds to Vercel **Preview** env vars, and verifies live email delivery (confirmed in Spacemail, 2026-12-28).
+- [ ] Phase 4 (requires approval): Add `VITE_WEB3FORMS_ACCESS_KEY` to Vercel **Production** env vars.
+- [ ] Phase 4 (requires approval): Merge `feature/homepage-v1` → `master` via Pull Request and deploy to Production.
+- [ ] Phase 4 (requires approval): Attach `gsconnectlabs.com` in Vercel & add `A` (`@`) + `CNAME` (`www`) records in Spaceship DNS (preserving Spacemail MX/TXT).
+- [ ] Post-cutover: Verify HTTPS on `https://gsconnectlabs.com/` and submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools.
 
 ## Phase 3: Full Website Pages (Post-Approval)
 - [ ] Dedicated Services pages (Mobile, Web, Contact Center Engineering, Micro-SaaS, AI Agents, Voice & Chatbots).

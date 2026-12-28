@@ -2,9 +2,18 @@
 
 All notable changes to the GS Connect Labs website rebuild are documented in this file.
 
-## [Unreleased] — `feature/homepage-v1` (2026-12-27)
+## [0.3.0-v1] — `feature/homepage-v1` (2026-12-28)
 
-### Phase 2 — SEO, Prerendering, Performance & Web3Forms (Pending Review)
+### Phase 3 — Vercel Preview & Live Web3Forms Verification
+- Pushed `feature/homepage-v1` to GitHub and verified Vercel **Preview** deployments with live `X-Robots-Tag: noindex, nofollow`, security headers, WebP hero delivery, `robots.txt`, `sitemap.xml`, `og-image.png`, and prerendered HTML.
+- Hardened `src/components/homepage/ContactForm.jsx` (`0755008`): enforced real `botcheck` honeypot checkbox blocking before submission and trimmed whitespace-only validation guards.
+- Verified `VITE_WEB3FORMS_ACCESS_KEY` configured exclusively for Vercel **Preview** (`encrypted`, outside Git).
+- Verified live end-to-end email delivery from Vercel Preview to the **Spacemail** inbox at `projects@gsconnectlabs.com` (confirmed by owner on 2026-12-28).
+- Kept `master` (`609ab58`), Production deployment, custom domain, and Spaceship DNS completely untouched.
+
+## [0.2.1-v1] — `feature/homepage-v1` (2026-12-27)
+
+### Phase 2 — SEO, Prerendering, Performance & Web3Forms (Committed: `7666f5b`)
 - Added build-time React `renderToString` prerendering (`src/entry-server.jsx`, `scripts/prerender.mjs`) and `hydrateRoot` support in `src/main.jsx`.
 - Updated `Reveal.jsx` and `Hero.jsx` for immediate SSR/LCP visibility (`opacity: 1`) and responsive `<picture>` WebP hero delivery (`768w`/`1280w`/`1344w`, keeping original `.jpg` fallback).
 - Generated `public/og-image.png` (`1200×630`, `179.9 KB`).
