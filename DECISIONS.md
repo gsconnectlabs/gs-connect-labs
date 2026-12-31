@@ -1,5 +1,30 @@
 # DECISIONS.md — Architectural & Design Decisions
 
+## 2026-12-31 — Production Launch (`https://gsconnectlabs.com`)
+
+### 1. GitHub PR #1 & Vercel Production Release
+- Merged `feature/homepage-v1` (`59a8579`) → `master` via Pull Request #1 (`--merge`, preserving Git history): merge commit **`3fb44802fda7539e16aad1af808a6070c20b4d03`**.
+- Extended Vercel env var `VITE_WEB3FORMS_ACCESS_KEY` (`i1k0PUzYTyiI4Dr8`, encrypted) to `target: ["preview", "production"]` without altering or exposing its value.
+- Production deployment **`dpl_B8pSsDTg2BrcLSfzQ7qoCERTPAXe`** reached `READY` (`target: production`, `githubCommitRef: master`, `githubCommitSha: 3fb44802fda7539e16aad1af808a6070c20b4d03`).
+
+### 2. Custom Domains, Spaceship DNS & Spacemail Preservation
+- Attached `gsconnectlabs.com` (primary apex, `verified: true`) and `www.gsconnectlabs.com` (`verified: true`, `308` redirect to `gsconnectlabs.com`) to Vercel project `gs-connect-labs`.
+- Added **only** 2 website Custom DNS records in Spaceship Advanced DNS (zero conflicts beforehand; zero nameserver/email changes):
+  - `A` `@` → `216.198.79.1` (`TTL: 30 min`)
+  - `CNAME` `www` → `befadb8b855b8d10.vercel-dns-017.com` (`TTL: 30 min`)
+- Preserved **all 5 Spacemail records** (`MX` `0 mx1/mx2.spacemail.com`, `_autodiscover._tcp` `SRV`, SPF `TXT` `v=spf1 include:spf.spacemail.com ~all`, `spacemail._domainkey` DKIM `TXT`) and both `NS` records (`launch1/launch2.spaceship.net`) identically.
+- Vercel `get_domain_config` reports `misconfigured: false` on both domains (`configuredBy: "A"` and `"CNAME"`). Public resolvers (`launch1.spaceship.net`, `1.1.1.1`, `8.8.8.8`) and local `www.gsconnectlabs.com` resolve cleanly; local ISP router cache still held the pre-edit negative apex SOA (`TTL ~974s` remaining at time of audit).
+
+### 3. HTTPS, Security Headers, SEO & Live QA
+- Let's Encrypt YE1 TLS certificates issued and valid (`Dec 31 2026` – `Mar 31 2027`) for both `gsconnectlabs.com` and `www.gsconnectlabs.com`.
+- `http://gsconnectlabs.com/` → `308` to `https://gsconnectlabs.com/`; `https://www.gsconnectlabs.com/` → `308` to `https://gsconnectlabs.com/`.
+- Production returns `200 OK` with `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and **no** `X-Robots-Tag: noindex`. `https://gs-connect-labs.vercel.app/` retains `X-Robots-Tag: noindex, nofollow`.
+- Verified `robots.txt` (`200 OK`), `sitemap.xml` (`200 OK`), `og-image.png` (`200 OK`), favicons, WebP hero images (`1344w`, `768w`), canonical `https://gsconnectlabs.com/`, valid `Organization` + `WebSite` JSON-LD, exact 3 public emails (`contact@`, `projects@`, `support@`), zero console errors, zero mixed content, and zero horizontal overflow across `1920`, `1440`, `1024`, `768`, `390`, `360`.
+- **Contact Form production test status:** Form renders `"Enquiries are routed to projects@gsconnectlabs.com."` (no `"Preview mode:"` warning). One live test submission was triggered from `https://gsconnectlabs.com/#contact` during automated QA, but the client navigated away after 5s while `"Sending Enquiry..."` was still pending (`net::ERR_ABORTED`). Awaiting owner confirmation of Spacemail receipt before marking live production delivery verified; if absent, run one clean submission awaiting the full API response.
+
+### 4. Documentation Commit Strategy
+- Launch documentation updates are committed to `feature/homepage-v1` only to avoid triggering an unnecessary Production redeployment on `master`.
+
 ## 2026-12-28 — Phase 3: Vercel Preview & Live Web3Forms Verification (`feature/homepage-v1`)
 
 - Deployed `feature/homepage-v1` to Vercel **Preview** (`target: null`, `X-Robots-Tag: noindex, nofollow` confirmed live on `/`, `/robots.txt`, `/sitemap.xml`, favicons, OG image, and WebP hero variants).

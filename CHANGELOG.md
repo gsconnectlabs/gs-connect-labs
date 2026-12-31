@@ -2,6 +2,18 @@
 
 All notable changes to the GS Connect Labs website rebuild are documented in this file.
 
+## [1.0.0] — Production Launch (`master` @ `3fb4480`, 2026-12-31)
+
+### Official Website Production Launch — `https://gsconnectlabs.com`
+- Extended encrypted Vercel env var `VITE_WEB3FORMS_ACCESS_KEY` to `["preview", "production"]` (value untouched and never exposed).
+- Merged `feature/homepage-v1` (`59a8579`) → `master` via GitHub PR #1 (`--merge`, commit `3fb44802fda7539e16aad1af808a6070c20b4d03`).
+- Verified Vercel Production deployment **`dpl_B8pSsDTg2BrcLSfzQ7qoCERTPAXe`** (`READY`, `target: production`).
+- Attached `gsconnectlabs.com` (primary apex, verified) and `www.gsconnectlabs.com` (verified, `308` redirect to apex).
+- Added 2 website records in Spaceship Advanced DNS (`A @` → `216.198.79.1`, `CNAME www` → `befadb8b855b8d10.vercel-dns-017.com`, `TTL: 30 min`); verified all 5 Spacemail records (`MX`, `_autodiscover._tcp SRV`, SPF `TXT`, DKIM `TXT`) and both `NS` records remain identical.
+- Verified Let's Encrypt YE1 TLS certificates, HTTP→HTTPS (`308`), `www`→apex (`308`), security headers (`HSTS`, `nosniff`, `DENY`, `strict-origin-when-cross-origin`), `robots.txt`, `sitemap.xml`, `og-image.png`, canonical URL, valid JSON-LD, no `X-Robots-Tag: noindex` on prod, and `noindex, nofollow` retained on `gs-connect-labs.vercel.app`.
+- Verified live headless Chrome QA across `1920`, `1440`, `1024`, `768`, `390`, `360` (zero console errors, zero mixed content, zero horizontal overflow, exact 3 public emails, no `"Preview mode:"` warning).
+- Pending owner check: first live production Web3Forms test enquiry was submitted but client navigation interrupted after 5s (`net::ERR_ABORTED`); confirm arrival in `projects@gsconnectlabs.com` (Spacemail) or submit one clean test awaiting full HTTP response.
+
 ## [0.3.0-v1] — `feature/homepage-v1` (2026-12-28)
 
 ### Phase 3 — Vercel Preview & Live Web3Forms Verification

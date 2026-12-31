@@ -17,10 +17,13 @@
 - [x] Add `vercel.json` security headers, cache headers, and preview-only `X-Robots-Tag: noindex`.
 - [x] Implement corporate `ContactForm.jsx` wired to `VITE_WEB3FORMS_ACCESS_KEY` (honest missing-key guard).
 - [x] User generates Web3Forms key bound to `projects@gsconnectlabs.com`, adds to Vercel **Preview** env vars, and verifies live email delivery (confirmed in Spacemail, 2026-12-28).
-- [ ] Phase 4 (requires approval): Add `VITE_WEB3FORMS_ACCESS_KEY` to Vercel **Production** env vars.
-- [ ] Phase 4 (requires approval): Merge `feature/homepage-v1` → `master` via Pull Request and deploy to Production.
-- [ ] Phase 4 (requires approval): Attach `gsconnectlabs.com` in Vercel & add `A` (`@`) + `CNAME` (`www`) records in Spaceship DNS (preserving Spacemail MX/TXT).
-- [ ] Post-cutover: Verify HTTPS on `https://gsconnectlabs.com/` and submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools.
+- [x] Phase 4: Extend `VITE_WEB3FORMS_ACCESS_KEY` to Vercel **Production** env vars (`["preview", "production"]`).
+- [x] Phase 4: Merge `feature/homepage-v1` → `master` via Pull Request #1 (`3fb44802fda7539e16aad1af808a6070c20b4d03`) and deploy to Production (`dpl_B8pSsDTg2BrcLSfzQ7qoCERTPAXe`).
+- [x] Phase 4: Attach `gsconnectlabs.com` + `www.gsconnectlabs.com` in Vercel & add `A` (`@` → `216.198.79.1`) + `CNAME` (`www` → `befadb8b855b8d10.vercel-dns-017.com`) records in Spaceship DNS (all Spacemail MX/SRV/SPF/DKIM records preserved).
+- [x] Post-cutover: Verify valid Let's Encrypt HTTPS, `308` redirects, security headers, `robots.txt`, `sitemap.xml`, no `noindex` on prod, `noindex` retained on `*.vercel.app`, and 6-viewport responsive QA.
+- [ ] Post-cutover: Confirm live production Web3Forms test enquiry receipt in `projects@gsconnectlabs.com` (Spacemail) — rerun single clean submit if aborted test did not arrive.
+- [ ] Post-cutover: Submit `https://gsconnectlabs.com/sitemap.xml` to Google Search Console & Bing Webmaster Tools.
+- [ ] Optional DNS hardening: Add a `_dmarc.gsconnectlabs.com` `TXT` policy record in Spaceship when ready.
 
 ## Phase 3: Full Website Pages (Post-Approval)
 - [ ] Dedicated Services pages (Mobile, Web, Contact Center Engineering, Micro-SaaS, AI Agents, Voice & Chatbots).
