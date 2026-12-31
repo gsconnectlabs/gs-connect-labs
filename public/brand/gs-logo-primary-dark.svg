@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 48" fill="none" role="img" aria-label="GS Connect Labs">
+  <!-- Executive Architectural GS Monogram (Dark Background) -->
+  <g transform="translate(2, 0)">
+    <path d="M26 11H16.5C11.25 11 7 15.25 7 20.5V27.5C7 32.75 11.25 37 16.5 37H25.5V24" stroke="#FFFFFF" stroke-width="4.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M16.5 24H28" stroke="#24C5D8" stroke-width="4.9" stroke-linecap="butt"/>
+    <path d="M54 11H42C38.41 11 35.5 13.91 35.5 17.5C35.5 21.09 38.41 24 42 24H47.5C51.09 24 54 26.91 54 30.5C54 34.09 51.09 37 47.5 37H35" stroke="#5EA2F5" stroke-width="4.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <line x1="72" y1="11.5" x2="72" y2="36.5" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.25"/>
+  <text x="86" y="30" font-family="Manrope, Inter, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.06em" fill="#FFFFFF">GS CONNECT <tspan fill="#24C5D8">LABS</tspan></text>
+</svg>

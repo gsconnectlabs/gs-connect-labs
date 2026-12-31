@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5274cb"/>
-      <stop offset="1" stop-color="#0d1838"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="42" font-family="Arial, sans-serif" font-size="28" font-weight="700"
-        text-anchor="middle" fill="#ffffff">GS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#111B45"/>
+  <g transform="translate(6.6, 11.7) scale(0.84)">
+    <path d="M26 11H16.5C11.25 11 7 15.25 7 20.5V27.5C7 32.75 11.25 37 16.5 37H25.5V24" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M16.5 24H28.3" stroke="#24C5D8" stroke-width="5.6" stroke-linecap="butt"/>
+    <path d="M54 11H42C38.41 11 35.5 13.91 35.5 17.5C35.5 21.09 38.41 24 42 24H47.5C51.09 24 54 26.91 54 30.5C54 34.09 51.09 37 47.5 37H35" stroke="#5EA2F5" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
 </svg>
