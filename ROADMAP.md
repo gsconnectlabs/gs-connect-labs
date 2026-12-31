@@ -21,7 +21,7 @@
 - [x] Phase 4: Merge `feature/homepage-v1` → `master` via Pull Request #1 (`3fb44802fda7539e16aad1af808a6070c20b4d03`) and deploy to Production (`dpl_B8pSsDTg2BrcLSfzQ7qoCERTPAXe`).
 - [x] Phase 4: Attach `gsconnectlabs.com` + `www.gsconnectlabs.com` in Vercel & add `A` (`@` → `216.198.79.1`) + `CNAME` (`www` → `befadb8b855b8d10.vercel-dns-017.com`) records in Spaceship DNS (all Spacemail MX/SRV/SPF/DKIM records preserved).
 - [x] Post-cutover: Verify valid Let's Encrypt HTTPS, `308` redirects, security headers, `robots.txt`, `sitemap.xml`, no `noindex` on prod, `noindex` retained on `*.vercel.app`, and 6-viewport responsive QA.
-- [ ] Post-cutover: Confirm live production Web3Forms test enquiry receipt in `projects@gsconnectlabs.com` (Spacemail) — rerun single clean submit if aborted test did not arrive.
+- [x] Post-cutover: Confirm live production Web3Forms test enquiry receipt in `projects@gsconnectlabs.com` (Spacemail, confirmed 2026-12-31).
 - [ ] Post-cutover: Submit `https://gsconnectlabs.com/sitemap.xml` to Google Search Console & Bing Webmaster Tools.
 - [ ] Optional DNS hardening: Add a `_dmarc.gsconnectlabs.com` `TXT` policy record in Spaceship when ready.
 

@@ -18,7 +18,7 @@ Guidance for engineering agents working in this repository.
 - SEO & Hosting notes:
   - Canonical origin configured as `https://gsconnectlabs.com` (`index.html`, `public/robots.txt`, `public/sitemap.xml`, JSON-LD).
   - `vercel.json` emits `X-Robots-Tag: noindex, nofollow` on `*.vercel.app` hosts only (verified absent on `https://gsconnectlabs.com/` and present on `https://gs-connect-labs.vercel.app/`).
-  - Web3Forms form (`src/components/homepage/ContactForm.jsx`) uses `VITE_WEB3FORMS_ACCESS_KEY` (bound to `projects@gsconnectlabs.com`). Configured under Vercel **`preview` and `production`** (encrypted, outside Git). Live Preview delivery confirmed in Spacemail on 2026-12-28; production test enquiry submitted on 2026-12-31 awaits final inbox receipt confirmation / full HTTP response check. Shows an honest preview notice and error guard if unset.
+  - Web3Forms form (`src/components/homepage/ContactForm.jsx`) uses `VITE_WEB3FORMS_ACCESS_KEY` (bound to `projects@gsconnectlabs.com`). Configured under Vercel **`preview` and `production`** (encrypted, outside Git). Live delivery confirmed in Spacemail at `projects@gsconnectlabs.com` for both Preview (2026-12-28) and Production (2026-12-31). Shows an honest preview notice and error guard if unset.
 
 ## Brand Identity & Assets
 - Company: **GS CONNECT LABS**
